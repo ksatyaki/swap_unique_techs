@@ -19,6 +19,7 @@ The goal is fun, not balance. Agree any new exception with the owner first: the 
 | Fabric Shields (game files call it "Couriers") | Only Slingers and Champi Warriors, not the unique unit |
 | Double Crossbow | Scorpions and War Chariots, not the unique unit. Khmer keep it on Ballista Elephants in a mirror, because nothing is swapped |
 | Royal Heirs, Paiks, Comitatenses | Units they name, plus the unique unit |
+| Logistica | Unique unit only if it fights in melee. Units that throw or shoot are out, even if the game counts them as infantry or cavalry |
 | Red Cliffs Tactics | Unique unit only if it's an archer: foot, mounted or gunpowder |
 | Ordonnance Companies | Mounted archers trained at the Archery Range, never the unique unit |
 | Cuman Mercenaries | Original effect: real Elite Kipchaks for the whole team |
@@ -39,6 +40,14 @@ The building comes from the unit's class in the game data. The unique unit still
 | Siege Workshop | Bohemians, Khmer, Portuguese |
 
 The Archery Range list is also who gets the unique unit part of Red Cliffs Tactics.
+
+### Who gets splash damage from Logistica
+
+A unit counts as melee if it has no projectile in the game data.
+
+- **Melee, gets it:** Aztecs, Bengalis (melee Ratha), Bulgarians, Burgundians, Celts, Danes, Dravidians, Ethiopians, Georgians, Goths, Hindustanis, Huns, Incas, Japanese, Jurchens, Khitans, Lithuanians, Magyars, Malay, Mapuche, Persians, Poles, Romans, Saxons, Shu, Sicilians, Slavs, Tatars, Teutons, Vikings, Wei
+- **Infantry or cavalry that throws, doesn't:** Franks (Throwing Axeman), Gurjaras (Chakram Thrower), Malians (Gbeto), Saracens (Mameluke), Varangians (Jarl)
+- **Archers and siege, don't:** everyone else
 
 ### Who has replacement units
 
@@ -64,7 +73,7 @@ The number is the tech's ID in the game data.
 | Bulgarians | Stirrups (685) | Bagains (686) | None |
 | Burgundians | Burgundian Vineyards (754) | Flemish Revolution (755) | None |
 | Burmese | Manipur Cavalry (627) | Howdah (626) | None |
-| Byzantines | Greek Fire (464) | Logistica (61) | **Greek Fire:** hidden follow-up passed on<br>**Logistica:** also gives your unique unit splash damage |
+| Byzantines | Greek Fire (464) | Logistica (61) | **Greek Fire:** hidden follow-up passed on<br>**Logistica:** also gives your unique unit splash damage, if melee |
 | Celts | Stronghold (482) | Furor Celtica (5) | None |
 | Chinese | Great Wall (462) | Rocketry (52) | **Rocketry:** also works on the Mangonel line and War Chariots; hidden follow-up passed on |
 | Cumans | Steppe Husbandry (689) | Cuman Mercenaries (690) | None |
@@ -175,14 +184,15 @@ The [UGC Guide](https://ugc.aoe2.rocks/) documents the functions. `Constants.xs`
 
 ## What needs testing
 
-Seen working in the game: the swap itself, as Italians against Shu. That was an earlier version, so check it again first.
+Confirmed in the game on December 27, 2026: Swapped Arabia loads and the swap works.
 
-- [ ] **Loading:** Swapped Arabia starts, with one chat line per player
+- [x] **Loading:** Swapped Arabia starts, with one chat line per player
 - [ ] **Basics, Mongols vs Magyars:** names, icons and costs are right, and each tech does what it says
 - [ ] **Coiled Serpent Array, Italians vs Shu:** Genoese Crossbowmen gain HP in a group
 - [ ] **Anarchy, Mongols vs Goths:** Mangudai train at the Archery Range and the Castle, with no Huskarls
 - [ ] **Anarchy, Bulgarians vs Goths:** Konniks still train at the Krepost
 - [ ] **Corvinian Army, Mongols vs Magyars:** Mangudai cost wood and food. They have no food cost normally, so the game may ignore this
+- [ ] **Logistica, Celts vs Byzantines:** Woad Raiders deal splash damage. **Franks vs Byzantines:** Throwing Axemen don't
 - [ ] **Shinkichon, Britons vs Koreans:** Mangonels fire extra projectiles
 - [ ] **Hauberk, Wei vs Sicilians:** Hei Guang Cavalry gain armor
 - [ ] **Kamandaran, Mayans vs Persians:** Archers cost 0 gold

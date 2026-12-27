@@ -485,8 +485,6 @@ int SutForm(int civ = -1, int n = 0)
   {
     if (n == 0) { return (2705); }
     if (n == 1) { return (2706); }
-    if (n == 2) { return (2702); }
-    if (n == 3) { return (2707); }
     return (-1);
   }
   if (civ == 61)
@@ -841,8 +839,6 @@ int SutFormBuilding(int civ = -1, int n = 0)
   {
     if (n == 0) { return (12); }
     if (n == 1) { return (12); }
-    if (n == 2) { return (-1); }
-    if (n == 3) { return (-1); }
     return (-1);
   }
   if (civ == 61)
@@ -855,6 +851,360 @@ int SutFormBuilding(int civ = -1, int n = 0)
   {
     if (n == 0) { return (12); }
     if (n == 1) { return (12); }
+    return (-1);
+  }
+  return (-1);
+}
+
+// 1 if that form fights hand to hand, 0 if it has a projectile
+int SutFormMelee(int civ = -1, int n = 0)
+{
+  if (civ == 1)
+  {
+    if (n == 0) { return (0); }
+    if (n == 1) { return (0); }
+    return (-1);
+  }
+  if (civ == 2)
+  {
+    if (n == 0) { return (0); }
+    if (n == 1) { return (0); }
+    return (-1);
+  }
+  if (civ == 3)
+  {
+    if (n == 0) { return (1); }
+    if (n == 1) { return (1); }
+    if (n == 2) { return (1); }
+    if (n == 3) { return (1); }
+    return (-1);
+  }
+  if (civ == 4)
+  {
+    if (n == 0) { return (1); }
+    if (n == 1) { return (1); }
+    return (-1);
+  }
+  if (civ == 5)
+  {
+    if (n == 0) { return (1); }
+    if (n == 1) { return (1); }
+    return (-1);
+  }
+  if (civ == 6)
+  {
+    if (n == 0) { return (0); }
+    if (n == 1) { return (0); }
+    return (-1);
+  }
+  if (civ == 7)
+  {
+    if (n == 0) { return (1); }
+    if (n == 1) { return (1); }
+    return (-1);
+  }
+  if (civ == 8)
+  {
+    if (n == 0) { return (1); }
+    if (n == 1) { return (1); }
+    return (-1);
+  }
+  if (civ == 9)
+  {
+    if (n == 0) { return (0); }
+    if (n == 1) { return (0); }
+    return (-1);
+  }
+  if (civ == 10)
+  {
+    if (n == 0) { return (0); }
+    if (n == 1) { return (0); }
+    return (-1);
+  }
+  if (civ == 11)
+  {
+    if (n == 0) { return (1); }
+    if (n == 1) { return (1); }
+    return (-1);
+  }
+  if (civ == 12)
+  {
+    if (n == 0) { return (0); }
+    if (n == 1) { return (0); }
+    return (-1);
+  }
+  if (civ == 13)
+  {
+    if (n == 0) { return (1); }
+    if (n == 1) { return (1); }
+    return (-1);
+  }
+  if (civ == 14)
+  {
+    if (n == 0) { return (0); }
+    if (n == 1) { return (0); }
+    return (-1);
+  }
+  if (civ == 15)
+  {
+    if (n == 0) { return (1); }
+    if (n == 1) { return (1); }
+    return (-1);
+  }
+  if (civ == 16)
+  {
+    if (n == 0) { return (0); }
+    if (n == 1) { return (0); }
+    return (-1);
+  }
+  if (civ == 17)
+  {
+    if (n == 0) { return (1); }
+    if (n == 1) { return (1); }
+    if (n == 2) { return (1); }
+    if (n == 3) { return (1); }
+    return (-1);
+  }
+  if (civ == 18)
+  {
+    if (n == 0) { return (0); }
+    if (n == 1) { return (0); }
+    return (-1);
+  }
+  if (civ == 19)
+  {
+    if (n == 0) { return (0); }
+    if (n == 1) { return (0); }
+    return (-1);
+  }
+  if (civ == 20)
+  {
+    if (n == 0) { return (1); }
+    if (n == 1) { return (1); }
+    return (-1);
+  }
+  if (civ == 21)
+  {
+    if (n == 0) { return (1); }
+    if (n == 1) { return (1); }
+    return (-1);
+  }
+  if (civ == 22)
+  {
+    if (n == 0) { return (1); }
+    if (n == 1) { return (1); }
+    return (-1);
+  }
+  if (civ == 23)
+  {
+    if (n == 0) { return (1); }
+    if (n == 1) { return (1); }
+    return (-1);
+  }
+  if (civ == 24)
+  {
+    if (n == 0) { return (0); }
+    if (n == 1) { return (0); }
+    return (-1);
+  }
+  if (civ == 25)
+  {
+    if (n == 0) { return (1); }
+    if (n == 1) { return (1); }
+    return (-1);
+  }
+  if (civ == 26)
+  {
+    if (n == 0) { return (0); }
+    if (n == 1) { return (0); }
+    return (-1);
+  }
+  if (civ == 27)
+  {
+    if (n == 0) { return (0); }
+    if (n == 1) { return (0); }
+    return (-1);
+  }
+  if (civ == 28)
+  {
+    if (n == 0) { return (0); }
+    if (n == 1) { return (0); }
+    return (-1);
+  }
+  if (civ == 29)
+  {
+    if (n == 0) { return (1); }
+    if (n == 1) { return (1); }
+    return (-1);
+  }
+  if (civ == 30)
+  {
+    if (n == 0) { return (0); }
+    if (n == 1) { return (0); }
+    return (-1);
+  }
+  if (civ == 31)
+  {
+    if (n == 0) { return (0); }
+    if (n == 1) { return (0); }
+    return (-1);
+  }
+  if (civ == 32)
+  {
+    if (n == 0) { return (1); }
+    if (n == 1) { return (1); }
+    if (n == 2) { return (1); }
+    if (n == 3) { return (1); }
+    if (n == 4) { return (1); }
+    if (n == 5) { return (1); }
+    return (-1);
+  }
+  if (civ == 33)
+  {
+    if (n == 0) { return (1); }
+    if (n == 1) { return (1); }
+    return (-1);
+  }
+  if (civ == 34)
+  {
+    if (n == 0) { return (0); }
+    if (n == 1) { return (0); }
+    return (-1);
+  }
+  if (civ == 35)
+  {
+    if (n == 0) { return (1); }
+    if (n == 1) { return (1); }
+    return (-1);
+  }
+  if (civ == 36)
+  {
+    if (n == 0) { return (1); }
+    if (n == 1) { return (1); }
+    return (-1);
+  }
+  if (civ == 37)
+  {
+    if (n == 0) { return (1); }
+    if (n == 1) { return (1); }
+    if (n == 2) { return (1); }
+    if (n == 3) { return (1); }
+    return (-1);
+  }
+  if (civ == 38)
+  {
+    if (n == 0) { return (1); }
+    if (n == 1) { return (1); }
+    return (-1);
+  }
+  if (civ == 39)
+  {
+    if (n == 0) { return (0); }
+    if (n == 1) { return (0); }
+    return (-1);
+  }
+  if (civ == 40)
+  {
+    if (n == 0) { return (1); }
+    if (n == 1) { return (1); }
+    return (-1);
+  }
+  if (civ == 41)
+  {
+    if (n == 0) { return (0); }
+    if (n == 1) { return (0); }
+    if (n == 2) { return (1); }
+    if (n == 3) { return (1); }
+    return (-1);
+  }
+  if (civ == 42)
+  {
+    if (n == 0) { return (0); }
+    if (n == 1) { return (0); }
+    return (-1);
+  }
+  if (civ == 43)
+  {
+    if (n == 0) { return (1); }
+    if (n == 1) { return (1); }
+    return (-1);
+  }
+  if (civ == 44)
+  {
+    if (n == 0) { return (0); }
+    if (n == 1) { return (0); }
+    return (-1);
+  }
+  if (civ == 45)
+  {
+    if (n == 0) { return (1); }
+    if (n == 1) { return (1); }
+    return (-1);
+  }
+  if (civ == 49)
+  {
+    if (n == 0) { return (1); }
+    if (n == 1) { return (1); }
+    return (-1);
+  }
+  if (civ == 50)
+  {
+    if (n == 0) { return (0); }
+    if (n == 1) { return (0); }
+    return (-1);
+  }
+  if (civ == 51)
+  {
+    if (n == 0) { return (1); }
+    if (n == 1) { return (1); }
+    return (-1);
+  }
+  if (civ == 52)
+  {
+    if (n == 0) { return (1); }
+    if (n == 1) { return (1); }
+    return (-1);
+  }
+  if (civ == 53)
+  {
+    if (n == 0) { return (1); }
+    if (n == 1) { return (1); }
+    return (-1);
+  }
+  if (civ == 57)
+  {
+    if (n == 0) { return (0); }
+    if (n == 1) { return (0); }
+    return (-1);
+  }
+  if (civ == 58)
+  {
+    if (n == 0) { return (1); }
+    if (n == 1) { return (1); }
+    return (-1);
+  }
+  if (civ == 59)
+  {
+    if (n == 0) { return (0); }
+    if (n == 1) { return (0); }
+    return (-1);
+  }
+  if (civ == 60)
+  {
+    if (n == 0) { return (1); }
+    if (n == 1) { return (1); }
+    return (-1);
+  }
+  if (civ == 61)
+  {
+    if (n == 0) { return (0); }
+    if (n == 1) { return (0); }
+    return (-1);
+  }
+  if (civ == 62)
+  {
+    if (n == 0) { return (1); }
+    if (n == 1) { return (1); }
     return (-1);
   }
   return (-1);
@@ -2196,7 +2546,8 @@ void SutRedCliffsUnit(int player = -1, int unit = -1)
 bool SutHasUniqueRule(int src = -1, int civ = -1)
 {
   if (src == cSutRedCliffs) { return (SutFormBuilding(civ, 0) == 87); } // archers only: 87 is the archery range
-  if (src == cSutCorvinian || src == cSutAnarchy || src == cSutMarauders || src == cSutLogistica) { return (true); }
+  if (src == cSutLogistica) { return (SutFormMelee(civ, 0) == 1 || SutFormMelee(civ, 2) == 1); } // melee only; 2 is the melee Ratha
+  if (src == cSutCorvinian || src == cSutAnarchy || src == cSutMarauders) { return (true); }
   if (src == cSutFirstCrusade || src == cSutCoiledSerpent) { return (true); }
   if (src == cSutRoyalHeirs || src == cSutPaiks || src == cSutComitatenses) { return (true); }
   return (false);
@@ -2215,7 +2566,7 @@ void SutRunRule(int player = -1, int src = -1)
       {
         if (src == cSutCorvinian) { SutGoldToFood(player, unit); }
         if (src == cSutAnarchy || src == cSutMarauders) { SutAddBuilding(player, unit, SutFormBuilding(civ, n)); }
-        if (src == cSutLogistica) { SutAddSplash(player, unit); }
+        if (src == cSutLogistica && SutFormMelee(civ, n) == 1) { SutAddSplash(player, unit); }
         if (src == cSutCoiledSerpent) { SutSerpentUnit(player, civ, unit); }
         if (src == cSutRedCliffs && SutFormBuilding(civ, n) == 87) { SutRedCliffsUnit(player, unit); } // not the melee Ratha
         SutCopyUnique(player, src, unit);

@@ -48,7 +48,7 @@ Most techs are copied exactly as they are, even when they do nothing for you. Th
 | Corvinian Army | Magyars | Costs food instead of gold |
 | Anarchy | Goths | Also trains at its natural building* |
 | Marauders | Huns | Also trains at its natural building* |
-| Logistica | Byzantines | Splash damage |
+| Logistica | Byzantines | Splash damage, if it fights in melee |
 | First Crusade | Sicilians | 5 appear at each Town Center, up to 5 Town Centers |
 | Coiled Serpent Array | Shu | More HP near each other and near spearmen |
 | Red Cliffs Tactics | Wu | Fire damage to ships and buildings, if it's an archer |
@@ -81,7 +81,7 @@ Some civs have a different unit in place of a standard one. The tech goes to whi
 
 ## Status
 
-Early version. The swap itself has been seen working in the game. Most of the special rules above still need testing, and so does multiplayer.
+Early version. Swapped Arabia loads and the swap works in the game. Most of the special rules above still need testing, and so does multiplayer.
 
 Not supported: the Chronicles civs, which have four Castle techs each. Tooltips still show the original text, so Anarchy still mentions Huskarls.
 

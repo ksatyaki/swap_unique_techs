@@ -243,7 +243,8 @@ void SutRedCliffsUnit(int player = -1, int unit = -1)
 bool SutHasUniqueRule(int src = -1, int civ = -1)
 {
   if (src == cSutRedCliffs) { return (SutFormBuilding(civ, 0) == 87); } // archers only: 87 is the archery range
-  if (src == cSutCorvinian || src == cSutAnarchy || src == cSutMarauders || src == cSutLogistica) { return (true); }
+  if (src == cSutLogistica) { return (SutFormMelee(civ, 0) == 1 || SutFormMelee(civ, 2) == 1); } // melee only; 2 is the melee Ratha
+  if (src == cSutCorvinian || src == cSutAnarchy || src == cSutMarauders) { return (true); }
   if (src == cSutFirstCrusade || src == cSutCoiledSerpent) { return (true); }
   if (src == cSutRoyalHeirs || src == cSutPaiks || src == cSutComitatenses) { return (true); }
   return (false);
@@ -262,7 +263,7 @@ void SutRunRule(int player = -1, int src = -1)
       {
         if (src == cSutCorvinian) { SutGoldToFood(player, unit); }
         if (src == cSutAnarchy || src == cSutMarauders) { SutAddBuilding(player, unit, SutFormBuilding(civ, n)); }
-        if (src == cSutLogistica) { SutAddSplash(player, unit); }
+        if (src == cSutLogistica && SutFormMelee(civ, n) == 1) { SutAddSplash(player, unit); }
         if (src == cSutCoiledSerpent) { SutSerpentUnit(player, civ, unit); }
         if (src == cSutRedCliffs && SutFormBuilding(civ, n) == 87) { SutRedCliffsUnit(player, unit); } // not the melee Ratha
         SutCopyUnique(player, src, unit);

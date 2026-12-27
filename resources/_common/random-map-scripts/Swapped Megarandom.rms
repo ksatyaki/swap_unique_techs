@@ -1,0 +1,3 @@
+/* Megarandom, with unique techs swapped between paired players */
+#includeXS swap_unique_techs.xs
+#include_drs Megarandom.rms2

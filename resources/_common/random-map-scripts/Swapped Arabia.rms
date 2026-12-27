@@ -1,0 +1,3 @@
+/* Arabia, with unique techs swapped between paired players */
+#includeXS swap_unique_techs.xs
+#include_drs Arabia.rms

@@ -1,0 +1,4 @@
+__pycache__/
+*.zip
+# Converted community maps: do not republish without permission
+resources/_common/random-map-scripts/Swapped HyperRandom*.rms

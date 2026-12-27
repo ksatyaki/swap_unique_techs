@@ -4,7 +4,7 @@ This covers every rule, how the script works, and how to change it. To just play
 
 ## The rules
 
-1. Each player's Castle offers their partner's two unique techs. Their own two are gone.
+1. Each player's Castle offers their opponent's two unique techs. Their own two are gone. Allies never swap with each other.
 2. A tech is copied exactly as it is: name, icon, cost, research time and effect. If it does nothing for the new owner, that's fine.
 3. **Exception 1:** a tech built around the original civ's unique unit works on the new owner's unique unit.
 4. **Exception 2:** a tech that names a standard unit also works on the unit that replaces it in some civs, and the other way round.
@@ -126,10 +126,14 @@ Every pairing of the 56 civs was checked against the game data.
 
 A custom map loads the script with `#includeXS`, then includes the game's own map, so the map stays up to date with patches. A data mod alone can't do this, because its civ data is fixed and doesn't know who you're playing against.
 
-1. **`SutSwap`** runs once, 1 second into the game. It pairs players by color, then rewrites each player's own two techs to look and act like the partner's. The civ already owns those techs, so nothing needs unlocking.
+1. **`SutSwap`** runs once, 1 second into the game. It pairs opponents, then rewrites each player's own two techs to look and act like their opponent's. The civ already owns those techs, so nothing needs unlocking.
 2. **`SutWatch`** runs every second. When a swapped tech is researched (`xsGetTechState`), it applies the special rules once. After that it waits for the hidden follow-ups.
 
 In the chat, "Player 1 now has the unique techs of player 2" means the swap ran. "Unique unit rule applied for player 1" means a unique unit rule ran after research. Set `cSutShowRules` to 0 in `tools/logic.xs` to hide the second one. The numbers are the game's player numbers, which may not match the colors.
+
+### Pairing
+
+`SutPairOpponents` goes through the players in color order and pairs each one with the next free player who isn't an ally. With odd colors against even colors that gives 1-2, 3-4, 5-6 and 7-8. With 1 to 4 against 5 to 8 it gives 1-5, 2-6, 3-7 and 4-8. In a free-for-all it gives 1-2, 3-4 and so on. Anyone left over keeps their own techs.
 
 ### Files
 
@@ -184,7 +188,7 @@ Seen working in the game: the swap itself, as Italians against Shu. That was an 
 - [ ] **Kamandaran, Mayans vs Persians:** Archers cost 0 gold
 - [ ] **Thalassocracy, Britons vs Malay:** Harbors gain range with Fletching
 - [ ] **Swapped Megarandom** loads
-- [ ] **4v4:** pairs follow the colors
+- [ ] **4v4:** each player swaps with the right opponent, also when the teams aren't odd against even
 - [ ] **Multiplayer:** other players get the map and script from the lobby
 
 ## Known gaps

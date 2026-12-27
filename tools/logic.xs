@@ -46,20 +46,40 @@ int SutRank(int player = -1)
   return (rank);
 }
 
-// Players pair up in color order: 1st with 2nd, 3rd with 4th, and so on, whatever
-// their teams. With all 8 colors that is 1-2, 3-4, 5-6, 7-8. In 1v1 it is the opponent.
-// With an odd number of players, the last one has no partner and keeps their own techs.
-int SutPartner(int player = -1)
+int gSutOpponent = -1; // per player: the opponent they swap with, -1 none
+
+int SutPlayerAtRank(int rank = -1)
 {
-  int rank = SutRank(player);
-  int wanted = rank + 1;
-  int half = rank / 2;
-  if (half * 2 != rank) { wanted = rank - 1; }
-  for (other = 1; <= xsGetNumPlayers())
+  for (player = 1; <= xsGetNumPlayers())
   {
-    if (SutRank(other) == wanted) { return (other); }
+    if (SutRank(player) == rank) { return (player); }
   }
   return (-1);
+}
+
+// Goes through the players in color order and pairs each one with the next free opponent,
+// never an ally. With 1, 3, 5, 7 against 2, 4, 6, 8 that is 1-2, 3-4, 5-6, 7-8.
+// A player with no free opponent left keeps their own techs.
+void SutPairOpponents()
+{
+  gSutOpponent = xsArrayCreateInt(9, -1, "SutOpponent");
+  int count = xsGetNumPlayers();
+  for (first = 0; < count)
+  {
+    int player = SutPlayerAtRank(first);
+    for (second = first + 1; < count)
+    {
+      int other = SutPlayerAtRank(second);
+      if (other > 0 && xsArrayGetInt(gSutOpponent, player) < 0 && xsArrayGetInt(gSutOpponent, other) < 0)
+      {
+        if (xsGetDiplomacy(player, other) != cDiplomacyAlly)
+        {
+          xsArraySetInt(gSutOpponent, player, other);
+          xsArraySetInt(gSutOpponent, other, player);
+        }
+      }
+    }
+  }
 }
 
 const int cSutShowRules = 1; // 1 = chat message when a special rule runs, 0 = quiet
@@ -88,13 +108,14 @@ rule SutSwap
   gSutSrc = xsArrayCreateInt(20, -1, "SutSrc");
   gSutDone = xsArrayCreateInt(20, 0, "SutDone");
   gSutFollowUps = xsArrayCreateInt(400, 0, "SutFollowUps");
+  SutPairOpponents();
   for (player = 1; <= xsGetNumPlayers())
   {
-    int partner = SutPartner(player);
-    if (partner > 0)
+    int opponent = xsArrayGetInt(gSutOpponent, player);
+    if (opponent > 0)
     {
       int mine = xsGetPlayerCivilization(player);
-      int theirs = xsGetPlayerCivilization(partner);
+      int theirs = xsGetPlayerCivilization(opponent);
       if (mine != theirs && SutCastleTech(mine) > 0 && SutCastleTech(theirs) > 0)
       {
         for (half = 0; <= 1)
@@ -110,7 +131,7 @@ rule SutSwap
           }
           xsArraySetInt(gSutSrc, SutIndex(player, half), src);
         }
-        xsChatData("Player " + player + " now has the unique techs of player %d", partner);
+        xsChatData("Player " + player + " now has the unique techs of player %d", opponent);
       }
     }
   }

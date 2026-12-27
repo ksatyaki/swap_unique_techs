@@ -22,13 +22,12 @@ Pick your civs before you start. If both players have the same civ, nothing chan
 
 ### Who swaps with whom
 
-| Game | Pairs |
-|---|---|
-| 1v1 | You and your opponent |
-| 4v4 | By color: 1 blue with 2 red, 3 with 4, 5 with 6, 7 with 8 |
-| Anything else | In color order: first with second, third with fourth, and so on |
+You always swap with an opponent, never an ally.
 
-Teams don't matter, so put each pair on opposite teams if you want to swap with an enemy. With an odd number of players, the last one keeps their own techs.
+- **1v1:** you and your opponent.
+- **Team games:** each player swaps with one opponent, in color order. With 1, 3, 5, 7 against 2, 4, 6, 8, that's 1 blue with 2 red, 3 with 4, 5 with 6, and 7 with 8.
+- **Other teams:** the first color on one side swaps with the first on the other side, and so on.
+- **Uneven teams:** anyone left without an opponent keeps their own techs.
 
 ### HyperRandom
 

@@ -31,13 +31,16 @@ COPY_UNIQUE = ["RoyalHeirs", "Paiks", "Comitatenses"]
 # Replacement units get the stat changes of the unit they replace: {original unit: [replacements]}.
 # No civ can train both sides of a pair, so nobody gets anything extra.
 ROCKET_TO_MANGONEL = {1904: [280], 1907: [550, 588]}
+# The rocket itself explodes on impact. A mangonel fires one main stone (656) and smaller ones (369),
+# which Chemistry turns into 658 and 468.
+ROCKET_TO_STONES = {1906: [656, 658, 369, 468]}
 MANGONEL_TO_ROCKET = {280: [1904], 588: [1907]}
 SCORPION_TO_CHARIOT = {279: [1962, 1980]}            # both War Chariot modes
 KNIGHT_TO_HEI_GUANG = {38: [1944], 569: [1946]}
 MOUNTED_ARCHERS = {2700: [39, 873, 1952, 2569],      # Mounted Crossbowman -> Cavalry Archer, Elephant Archer,
                    2701: [474, 875, 2571]}           # Xianbei Raider, Bolas Rider, and their upgrades
 REPLACEMENTS = dict(Rocketry={**ROCKET_TO_MANGONEL, **SCORPION_TO_CHARIOT}, Shinkichon=ROCKET_TO_MANGONEL,
-                    Thunderclap=ROCKET_TO_MANGONEL, Counterweights=MANGONEL_TO_ROCKET,
+                    Thunderclap={**ROCKET_TO_MANGONEL, **ROCKET_TO_STONES}, Counterweights=MANGONEL_TO_ROCKET,
                     NorthmensFury=MANGONEL_TO_ROCKET, DoubleCrossbow=SCORPION_TO_CHARIOT,
                     Ballistas=SCORPION_TO_CHARIOT, Hauberk=KNIGHT_TO_HEI_GUANG, Szlachta=KNIGHT_TO_HEI_GUANG,
                     VendelLegacy=KNIGHT_TO_HEI_GUANG, Comitatenses=KNIGHT_TO_HEI_GUANG, Ordonnance=MOUNTED_ARCHERS)

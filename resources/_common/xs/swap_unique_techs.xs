@@ -1329,6 +1329,14 @@ void SutCopyReplacements(int player = -1, int src = -1)
     xsEffectAmount(cSetAttribute, 588, 73, 1751, player);
     xsEffectAmount(cSetAttribute, 588, 74, 13102, player);
     xsEffectAmount(cSetAttribute, 588, 57, 1895, player);
+    xsEffectAmount(cSetAttribute, 656, 57, 1928, player);
+    xsEffectAmount(cSetAttribute, 656, 68, 2, player);
+    xsEffectAmount(cSetAttribute, 658, 57, 1928, player);
+    xsEffectAmount(cSetAttribute, 658, 68, 2, player);
+    xsEffectAmount(cSetAttribute, 369, 57, 1928, player);
+    xsEffectAmount(cSetAttribute, 369, 68, 2, player);
+    xsEffectAmount(cSetAttribute, 468, 57, 1928, player);
+    xsEffectAmount(cSetAttribute, 468, 68, 2, player);
   }
   if (src == cSutCounterweights)
   {

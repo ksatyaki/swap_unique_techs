@@ -81,7 +81,7 @@ Some civs have a different unit in place of a standard one. The tech goes to whi
 
 ## Status
 
-Early version. Swapped Arabia loads and the swap works in the game. Most of the special rules above still need testing, and so does multiplayer.
+Early version. Swapped Arabia, the swap and Coiled Serpent Array work in the game. Most of the other special rules above still need testing, and so does multiplayer.
 
 Not supported: the Chronicles civs, which have four Castle techs each. Tooltips still show the original text, so Anarchy still mentions Huskarls.
 

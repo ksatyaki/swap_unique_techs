@@ -89,7 +89,7 @@ The number is the tech's ID in the game data.
 | Incas | Andean Sling (516) | Fabric Shields (517) | None |
 | Italians | Silk Road (499) | Pirotechnia (902) | None |
 | Japanese | Yasama (484) | Kataparuto (59) | None |
-| Jurchens | Fortified Bastions (996) | Thunderclap Bombs (997) | **Thunderclap Bombs:** also works on the Mangonel line |
+| Jurchens | Fortified Bastions (996) | Thunderclap Bombs (997) | **Thunderclap Bombs:** also works on the Mangonel line: they explode when destroyed, and every stone explodes on impact |
 | Khitans | Lamellar Armor (1006) | Ordo Cavalry (1007) | None |
 | Khmer | Tusk Swords (622) | Double Crossbow (623) | **Double Crossbow:** also works on War Chariots |
 | Koreans | Eupseong (486) | Shinkichon (445) | **Shinkichon:** also works on the Mangonel line |
@@ -178,21 +178,23 @@ Before adding a rule, read the tech's in-game text and check its effect in the d
 - `xsGetTechState(techId, playerId)` takes the tech first. Most other functions take the player first.
 - For attack and armor, adding or multiplying uses `class * 256 + amount`. Setting uses a different factor, so the script never sets them.
 - Extending `cTrainLocationsTotalNum` copies the last training slot. `cTrainLocationsEntryMod` picks which slot later changes apply to, so set it back to 0 afterwards.
+- A bonus can sit on the projectile instead of the unit. Thunderclap Bombs changes projectile 1906, not only the Rocket Cart, so check what the replacement unit fires, and what Chemistry turns that into.
 - One syntax error stops the whole script, so test after every change.
 
 The [UGC Guide](https://ugc.aoe2.rocks/) documents the functions. `Constants.xs` and `Effects.xs` in the game's `resources/_common/xs` folder show how the game uses them.
 
 ## What needs testing
 
-Confirmed in the game on December 27, 2026: Swapped Arabia loads and the swap works.
+Confirmed in the game on December 27, 2026: Swapped Arabia loads, the swap works, Coiled Serpent Array works on Genoese Crossbowmen, and Mangonels explode when destroyed under Thunderclap Bombs.
 
 - [x] **Loading:** Swapped Arabia starts, with one chat line per player
 - [ ] **Basics, Mongols vs Magyars:** names, icons and costs are right, and each tech does what it says
-- [ ] **Coiled Serpent Array, Italians vs Shu:** Genoese Crossbowmen gain HP in a group
+- [x] **Coiled Serpent Array, Italians vs Shu:** Genoese Crossbowmen gain HP in a group
 - [ ] **Anarchy, Mongols vs Goths:** Mangudai train at the Archery Range and the Castle, with no Huskarls
 - [ ] **Anarchy, Bulgarians vs Goths:** Konniks still train at the Krepost
 - [ ] **Corvinian Army, Mongols vs Magyars:** Mangudai cost wood and food. They have no food cost normally, so the game may ignore this
 - [ ] **Logistica, Celts vs Byzantines:** Woad Raiders deal splash damage. **Franks vs Byzantines:** Throwing Axemen don't
+- [ ] **Thunderclap Bombs, Britons vs Jurchens:** Mangonel stones explode on impact, before and after Chemistry
 - [ ] **Shinkichon, Britons vs Koreans:** Mangonels fire extra projectiles
 - [ ] **Hauberk, Wei vs Sicilians:** Hei Guang Cavalry gain armor
 - [ ] **Kamandaran, Mayans vs Persians:** Archers cost 0 gold
